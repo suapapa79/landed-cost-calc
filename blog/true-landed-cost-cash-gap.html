@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate True Landed Cost and Cash-Gap Days Before Your Next Import PO (With Formula &amp; Free Tool)</title>
+<meta name="description" content="Two numbers decide whether an import PO is worth signing: true landed cost per unit and cash-gap days. Formulas, a worked example, and a free browser calculator.">
+<link rel="canonical" href="https://suapapa79.github.io/landed-cost-calc/blog/true-landed-cost-cash-gap.html">
+<meta property="og:title" content="How to Calculate True Landed Cost and Cash-Gap Days Before Your Next Import PO (With Formula &amp; Free Tool)">
+<meta property="og:description" content="Two numbers decide whether an import PO is worth signing: true landed cost per unit and cash-gap days. Formulas, a worked example, and a free browser calculator.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://suapapa79.github.io/landed-cost-calc/blog/true-landed-cost-cash-gap.html">
+<meta name="theme-color" content="#0a1120">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to Calculate True Landed Cost and Cash-Gap Days Before Your Next Import PO (With Formula & Free Tool)",
+  "description": "Two numbers decide whether an import PO is worth signing: true landed cost per unit and cash-gap days. Formulas, a worked example, and a free browser calculator.",
+  "datePublished": "2026-12-25",
+  "inLanguage": "en",
+  "mainEntityOfPage": "https://suapapa79.github.io/landed-cost-calc/blog/true-landed-cost-cash-gap.html",
+  "author": { "@type": "Organization", "name": "Landed Cost & Cash-Gap Calculator", "url": "https://suapapa79.github.io/landed-cost-calc/" },
+  "publisher": { "@type": "Organization", "name": "Landed Cost & Cash-Gap Calculator", "url": "https://suapapa79.github.io/landed-cost-calc/" }
+}
+</script>
+<style>
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #f6f8fc;
+  --ink: #0e1726;
+  --ink-2: #33415c;
+  --muted: #5b6780;
+  --border: #dfe5f0;
+  --accent: #1d4ed8;
+  --accent-soft: #e9f0ff;
+  --good: #15803d;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a1120;
+    --surface: #111a2c;
+    --surface-2: #0d1627;
+    --ink: #e8eef8;
+    --ink-2: #b9c5d9;
+    --muted: #90a0bb;
+    --border: #24324b;
+    --accent: #7aa7ff;
+    --accent-soft: #16233d;
+    --good: #4ade80;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  font-size: 17px;
+  line-height: 1.72;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { text-decoration: none; }
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+}
+.topbar-inner {
+  max-width: 820px; margin: 0 auto; padding: 11px 20px;
+  display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between;
+  font-size: 14px;
+}
+.topbar a.back { font-weight: 650; text-decoration: none; }
+.topbar .brand { color: var(--muted); font-weight: 600; }
+main { max-width: 820px; margin: 0 auto; padding: 28px 20px 56px; }
+article {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 34px 38px 30px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 10px 30px rgba(15, 23, 42, .06);
+}
+h1 { font-size: clamp(28px, 4.6vw, 38px); line-height: 1.22; letter-spacing: -0.02em; margin: 0 0 18px; }
+h2 { font-size: clamp(21px, 3.2vw, 26px); line-height: 1.3; letter-spacing: -0.01em; margin: 40px 0 12px; padding-top: 8px; }
+h3 { font-size: 19px; margin: 28px 0 8px; }
+p { margin: 0 0 16px; color: var(--ink-2); }
+article > p:first-of-type { font-size: 18.5px; color: var(--ink-2); }
+ul, ol { margin: 0 0 18px; padding-left: 24px; color: var(--ink-2); }
+li { margin: 4px 0; }
+li::marker { color: var(--muted); }
+strong { color: var(--ink); font-weight: 700; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+hr { border: 0; border-top: 1px solid var(--border); margin: 34px 0 22px; }
+.table-wrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--border); border-radius: 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 520px; }
+th, td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--surface-2); font-weight: 700; color: var(--ink); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+.cta {
+  margin: 34px 0 10px;
+  padding: 22px 24px 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+.cta h2 { margin-top: 0; padding-top: 0; }
+.cta p { color: var(--ink-2); }
+.cta a { font-weight: 650; overflow-wrap: anywhere; }
+.small-print { font-size: 14.5px; color: var(--muted); }
+article em { color: var(--ink-2); }
+footer.page-foot {
+  max-width: 820px; margin: 0 auto; padding: 0 20px 48px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.6;
+  display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between;
+}
+footer.page-foot a { color: var(--muted); font-weight: 600; }
+@media (max-width: 640px) {
+  body { font-size: 16.5px; }
+  main { padding: 18px 12px 40px; }
+  article { padding: 22px 18px 20px; border-radius: 14px; }
+  h1 { font-size: 27px; }
+  .table-wrap { border-radius: 10px; }
+  table { min-width: 560px; font-size: 13.5px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back" href="../">← Back to Free Calculator</a>
+    <span class="brand">Landed Cost + Cash Gap</span>
+  </div>
+</header>
+<main>
+<article>
+<h1>How to Calculate True Landed Cost and Cash-Gap Days Before Your Next Import PO (With Formula &amp; Free Tool)</h1>
+<p>Most import POs get approved on the supplier's invoice price — the one number in the deal guaranteed to be wrong as a measure of cost. Between the FOB quote and the customer's payment sit freight, insurance, duty, brokerage, port charges and weeks of your own cash.</p>
+<p>Answer two questions before you sign: what is the <strong>true landed cost per unit</strong>, and how many days is your <strong>cash gap</strong>? Below are the formulas, a worked example that matches the free browser calculator to the cent, and a comparison of T/T 30/70, L/C at sight and O/A 60.</p>
+<h2>1 · True landed cost: the formula</h2>
+<p>Start with the supplier's unit price (FOB or EXW) and build upward, in your reporting currency:</p>
+<ul>
+<li>Goods value = order quantity × FOB unit price × FX rate</li>
+<li>Insurance = goods value × insurance rate</li>
+<li>Customs value = goods + freight + insurance (CIF basis) <strong>or</strong> goods only (FOB basis)</li>
+<li>Duty &amp; tariffs = customs value × duty rate</li>
+<li>Total landed cost = goods + freight + insurance + duty + brokerage + port charges</li>
+<li>Landed cost per unit = total landed cost ÷ order quantity</li>
+<li>Landed uplift = landed cost per unit ÷ invoice price per unit − 1</li>
+</ul>
+<p><strong>The duty basis matters.</strong> US customs generally values goods on an FOB basis; most other authorities use CIF. Pick the basis your entry uses and confirm the HS/HTS rate with your broker.</p>
+<h2>2 · Worked example (the calculator's defaults)</h2>
+<p>1,000 units at $12.50 FOB, reporting in USD (FX 1.00):</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Input</th><th style="text-align:left">Value</th></tr></thead><tbody><tr><td style="text-align:left">Order quantity</td><td style="text-align:left">1,000 units</td></tr><tr><td style="text-align:left">Supplier unit price (FOB)</td><td style="text-align:left">$12.50</td></tr><tr><td style="text-align:left">FX rate</td><td style="text-align:left">1.00 (USD)</td></tr><tr><td style="text-align:left">International freight (total)</td><td style="text-align:left">$2,400.00</td></tr><tr><td style="text-align:left">Insurance rate</td><td style="text-align:left">0.5% of goods value</td></tr><tr><td style="text-align:left">Customs valuation basis</td><td style="text-align:left">CIF</td></tr><tr><td style="text-align:left">Duty / tariff rate</td><td style="text-align:left">7.5%</td></tr><tr><td style="text-align:left">Brokerage / clearance</td><td style="text-align:left">$250.00</td></tr><tr><td style="text-align:left">Port, handling &amp; docs</td><td style="text-align:left">$150.00</td></tr><tr><td style="text-align:left">Target gross margin</td><td style="text-align:left">35% of selling price</td></tr></tbody></table></div>
+<ul>
+<li>Goods value: 1,000 × $12.50 × 1.00 = <strong>$12,500.00</strong></li>
+<li>Insurance: $12,500.00 × 0.5% = <strong>$62.50</strong></li>
+<li>Customs value (CIF): $12,500.00 + $2,400.00 + $62.50 = <strong>$14,962.50</strong></li>
+<li>Duty &amp; tariffs: $14,962.50 × 7.5% = <strong>$1,122.19</strong></li>
+<li>Total landed cost: $12,500.00 + $2,400.00 + $62.50 + $1,122.19 + $250.00 + $150.00 = <strong>$16,484.69</strong></li>
+<li>Landed cost per unit: $16,484.69 ÷ 1,000 = <strong>$16.48</strong></li>
+<li>Landed uplift over invoice: $16.48 ÷ $12.50 − 1 = <strong>+31.9%</strong></li>
+</ul>
+<p>The invoice says $12.50; the real cost is $16.48. That $3.98-per-unit difference is where "profitable on paper, unprofitable in the bank" comes from.</p>
+<p><strong>Where it goes:</strong> goods 75.8% · freight 14.6% · duty 6.8% · brokerage 1.5% · port &amp; docs 0.9% · insurance 0.4%.</p>
+<p><strong>If your entry values goods on FOB</strong>, duty falls to $937.50 and total landed cost is $16,300.00 — <strong>$16.30 per unit</strong>, a 30.4% uplift: 18 cents a unit, $184.69 on the order.</p>
+<h2>3 · Suggested list price at your target margin</h2>
+<p>Margin is on price, not markup on cost:</p>
+<p><strong>Suggested list price = landed cost per unit ÷ (1 − target margin)</strong></p>
+<p>At 35%: $16.48 ÷ 0.65 = <strong>$25.36 per unit</strong> — gross profit <strong>$8.88 per unit</strong> and <strong>$8,876.37</strong> on the order (revenue $25,361.06). Careful: a 35% margin is a 53.8% markup on cost; do not quote one as the other.</p>
+<h2>4 · "Can I raise prices 5%?" — the max acceptable volume loss</h2>
+<p><strong>Max acceptable volume loss % = GP increase per unit ÷ new GP per unit</strong></p>
+<p>At $25.36, +5% takes the price to <strong>$26.63</strong>. New gross profit per unit: $26.63 − $16.48 = <strong>$10.14</strong>, up <strong>$1.27</strong>. Max acceptable volume loss = $1.27 ÷ $10.14 = <strong>12.5%</strong>.</p>
+<p>At 1,000 units that is <strong>125 units</strong> you can lose (break-even volume: 875 units) and still beat today's gross profit. When price is set at target margin, the tolerance is simply <code>0.05 ÷ (target margin + 0.05)</code>:</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Target gross margin</th><th style="text-align:left">Max volume loss at +5% price</th></tr></thead><tbody><tr><td style="text-align:left">25%</td><td style="text-align:left">16.7%</td></tr><tr><td style="text-align:left">35%</td><td style="text-align:left">12.5%</td></tr><tr><td style="text-align:left">45%</td><td style="text-align:left">10.0%</td></tr></tbody></table></div>
+<h2>5 · Cash-gap days: when does the money come back?</h2>
+<p>Cost is half the pre-PO check; timing is the other half. Using the same $16,484.69 as the order's cash outlay:</p>
+<ul>
+<li>Deposit at PO: 30% × $16,484.69 = <strong>$4,945.41</strong> (Day 0)</li>
+<li>Balance on delivery: 70% × $16,484.69 = <strong>$11,539.28</strong> (Day 45, supplier lead time)</li>
+<li>Customer pays: Day 45 + Net 60 = <strong>Day 105</strong></li>
+</ul>
+<p>Weighted supplier payment day = (1 − 30%) × 45 = <strong>Day 31.5</strong>, so:</p>
+<p><strong>Cash-gap days = Net days + deposit % × lead time</strong> = 60 + 30% × 45 = <strong>73.5 days</strong>.</p>
+<p>Peak cash locked up is the <strong>full $16,484.69</strong>, from paying the balance until the customer pays. At an 8.5% cost of capital, carrying the gap costs $16,484.69 × 73.5 ÷ 365 × 8.5% = <strong>$282.16</strong> per order — the deposit alone adds 13.5 days versus paying on delivery.</p>
+<h2>6 · T/T 30/70 vs L/C at sight vs O/A 60</h2>
+<p>Same order, 45-day lead time, Net 60 customer, 8.5% cost of capital. L/C assumes <strong>0.8% of order value + $250</strong> in bank fees; O/A 60 means payment 60 days after delivery.</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">Terms</th><th style="text-align:right">Avg. payment day</th><th style="text-align:right">Gap days</th><th style="text-align:right">Peak cash locked</th><th style="text-align:right">Carrying cost</th><th style="text-align:right">Bank fees</th><th style="text-align:right">Total cost</th><th style="text-align:right">Rank</th></tr></thead><tbody><tr><td style="text-align:left"><strong>O/A 60</strong></td><td style="text-align:right">Day 105</td><td style="text-align:right">0 days</td><td style="text-align:right">$0.00</td><td style="text-align:right">$0.00</td><td style="text-align:right">$0.00</td><td style="text-align:right"><strong>$0.00</strong></td><td style="text-align:right">#1</td></tr><tr><td style="text-align:left"><strong>T/T 30/70</strong></td><td style="text-align:right">Day 31.5</td><td style="text-align:right">73.5 days</td><td style="text-align:right">$16,484.69</td><td style="text-align:right">$282.16</td><td style="text-align:right">$0.00</td><td style="text-align:right"><strong>$282.16</strong></td><td style="text-align:right">#2</td></tr><tr><td style="text-align:left"><strong>L/C at Sight</strong></td><td style="text-align:right">Day 45</td><td style="text-align:right">60 days</td><td style="text-align:right">$16,484.69</td><td style="text-align:right">$230.33</td><td style="text-align:right">$381.88</td><td style="text-align:right"><strong>$612.21</strong></td><td style="text-align:right">#3</td></tr></tbody></table></div>
+<ul>
+<li><strong>O/A 60 is cheapest</strong> because a Net 60 customer pays on Day 105 — the day the supplier is due (assuming the supplier grants O/A 60 rather than pricing the risk into the unit price).</li>
+<li><strong>T/T 30/70 beats an L/C at sight</strong>: $282.16 versus $612.21 with bank fees. An L/C buys payment certainty, not cheap financing; it pays off only if that is worth the ~$330 difference.</li>
+<li><strong>The ranking flips with your numbers</strong> — change the cost of capital, lead time or L/C fee in the calculator.</li>
+</ul>
+<h2>7 · Common mistakes this catches</h2>
+<ol>
+<li><strong>Pricing from the invoice</strong> — it leaves out 31.9% of landed cost in this example.</li>
+<li><strong>Wrong duty basis</strong> — CIF vs FOB changed duty by $184.69 on a $12,500 order.</li>
+<li><strong>Ignoring the deposit</strong> — a 30% deposit adds 30% × lead time to the gap.</li>
+<li><strong>Testing a price increase without a volume tolerance</strong> — at 35% margin you can lose 12.5%, no more.</li>
+</ol>
+<section class="cta">
+<h2>Try it with your own numbers</h2>
+<p>The <strong>free Landed Cost &amp; Cash-Gap Calculator</strong> runs entirely in your browser — no signup, nothing sent anywhere: <a href="https://suapapa79.github.io/landed-cost-calc/">https://suapapa79.github.io/landed-cost-calc/</a></p>
+<p>Inputs stay on your device. For the full Excel model — landed cost, margin &amp; tier pricing, price-increase simulator and negotiation scripts — see the <strong>B2B Margin, Landed Cost &amp; Price Negotiation Toolkit</strong> (<a href="https://suapapa.gumroad.com/l/b2b-margin-toolkit">$29 at time of writing</a>) or start with the <a href="https://suapapa.gumroad.com/l/b2b-negotiation-free-sample">free 5-page sample</a>.</p>
+<p><strong>Coming soon:</strong> the <em>Import Cash-Flow &amp; Payment Terms Planner</em> — a 26-week Excel planner with a cash calendar, T/T vs L/C vs O/A comparison, working capital and FX scenarios.</p>
+</section>
+<hr>
+<p class="small-print"><em>Planning estimate only; verify duty, HS/HTS classification and tax with a licensed customs broker. This article is not customs, tax, financial or legal advice.</em></p>
+</article>
+</main>
+<footer class="page-foot">
+  <span>Free tool · No account · No tracking · Runs entirely in your browser.</span>
+  <span><a href="../">Open the free calculator →</a></span>
+</footer>
+</body>
+</html>
