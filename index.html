@@ -29,7 +29,52 @@
   "name": "Landed Cost & Cash-Gap Calculator",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Any (web browser)",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "image": [
+    "https://suapapa79.github.io/landed-cost-calc/og-image.png"
+  ],
+  "brand": {
+    "@type": "Brand",
+    "name": "RYUCO"
+  },
+  "offers": {
+    "@type": "Offer",
+    "url": "https://suapapa79.github.io/landed-cost-calc/",
+    "price": "0",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "hasMerchantReturnPolicy": {
+      "@type": "MerchantReturnPolicy",
+      "applicableCountry": "US",
+      "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+    },
+    "shippingDetails": {
+      "@type": "OfferShippingDetails",
+      "shippingRate": {
+        "@type": "MonetaryAmount",
+        "value": 0,
+        "currency": "USD"
+      },
+      "shippingDestination": {
+        "@type": "DefinedRegion",
+        "addressCountry": "US"
+      },
+      "deliveryTime": {
+        "@type": "ShippingDeliveryTime",
+        "handlingTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 0,
+          "maxValue": 0,
+          "unitCode": "DAY"
+        },
+        "transitTime": {
+          "@type": "QuantitativeValue",
+          "minValue": 0,
+          "maxValue": 0,
+          "unitCode": "DAY"
+        }
+      }
+    }
+  },
   "description": "Free browser-based calculator for true landed cost per unit, suggested list price, +5% price-increase volume tolerance, and import payment-terms cash-gap days (T/T 30/70, L/C at sight, O/A 60)."
 }
 </script>
